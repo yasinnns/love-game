@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin:0;
+  background:black;
+  color:#ff4d6d;
+  font-family: monospace;
+  text-align:center;
+}
+
+.section {
+  display:none;
+  padding-top:25%;
+}
+
+.active {
+  display:block;
+}
+
+button {
+  padding:12px 20px;
+  font-size:16px;
+  margin:10px;
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  cursor:pointer;
+  border-radius:8px;
+}
+
+#type {
+  font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="s1" class="section active">
+  <div id="type"></div>
+  <button onclick="next('s2')">Continue ❤️</button>
+</div>
+
+<div id="s2" class="section">
+  <h2>Game Start 🎮</h2>
+  <p>Answer honestly 😏</p>
+  <button onclick="next('s3')">Start</button>
+</div>
+
+<div id="s3" class="section">
+  <h2>Q1: Do you love me? ❤️</h2>
+  <button onclick="next('s4')">Yes</button>
+  <button onclick="next('s4')">Obviously 😌</button>
+</div>
+
+<div id="s4" class="section">
+  <h2>Q2: Who is your favorite person? 😏</h2>
+  <button onclick="next('s5')">You ❤️</button>
+  <button onclick="next('s5')">Only You 💕</button>
+</div>
+
+<div id="s5" class="section">
+  <h2>Q3: Will you stay forever? 🥺</h2>
+  <button onclick="next('s6')">Yes</button>
+  <button onclick="next('s6')">Always</button>
+</div>
+
+<div id="s6" class="section">
+  <h2>Loading your result... 💖</h2>
+  <p>Calculating love level... ❤️</p>
+  <button onclick="next('s7')">See Result</button>
+</div>
+
+<div id="s7" class="section">
+  <h1>100% LOVE 💘</h1>
+  <p>You are my everything...</p>
+
+  <img src="https://i.imgur.com/8Km9tLL.jpg" width="200">
+  <br>
+
+  <button onclick="next('s8')">Final Surprise 🎁</button>
+</div>
+
+<div id="s8" class="section">
+  <h1>💍 Will You Be Mine Forever?</h1>
+
+  <video width="300" controls>
+    <source src="YOUR_VIDEO_LINK" type="video/mp4">
+  </video>
+
+  <h2>I Love You ❤️</h2>
+</div>
+
+<script>
+function next(id){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// typing effect
+let text = "Hey Love ❤️\nI made a little game for you...";
+let i = 0;
+
+function typing(){
+  if(i < text.length){
+    document.getElementById("type").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing, 50);
+  }
+}
+
+typing();
+</script>
+
+</body>
+</html>
